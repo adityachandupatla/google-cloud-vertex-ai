@@ -1,0 +1,48 @@
+
+Each token is roughly 0.75 of a word
+
+Embeddings are computed from transformers
+
+Text Embedding applications
+
+- Classification
+- Semantic Search
+- Clustering
+- Recommendation
+- Outlier detection
+
+Embedding can be done for multi-modal data as well, not just text
+
+Visualizing high dimensional embeddings for understanding and exploration:
+
+	Use PCA to compress N-dimensional embedding vector into 2 dimensional point on an XY plane!
+
+	Other alternative: you can use colored-heatmaps (blue for values closer to 0, orange for closer to 1)
+
+LLM's are also good for text extraction tasks (not just question answering)
+
+Sampling:
+
+	1. Temperature
+
+	Lower the temperature value, more deterministic the LLM output viz-a-viz, higher the temperature value, more widely the output probabilities are distributed
+
+	2. Top K
+
+	Pick randomly from the top K likely output tokens. Performs poorly in practise because all the top K output tokens need not have equal probability distributions. The topmost might have 90% probability, and the rest K-1 can have just 5% (depending on the value of K)
+
+	3. Top P
+
+	Similar to top K, but more robust because we supply a percentage probability, i.e., top 75% means sample from all top tokens which account for 75% of probability
+
+Building Q&A system with Semantic Search
+
+	We can build a database of embeddings from our training data. Or business data, whatever is the problem at hand.
+
+	Next, we can capture a user query (at runtime)
+
+	We convert the user query also into an embedding and then run a similarity search (cosine, euclidean, etc) to find nearest neighbor(s).
+
+	We then pass the nearest neighbors as context to our LLM along with user query, and then generate a response with guardrails (i.e. we instruct the LLM to use our neighbors as context, and if the user query doesn't match the context we ask to output as "No answer found")
+
+	This approach is more robust than directly giving the user query to LLM because we will avoid hallucinations, and also "Ground" our LLM in our business context (important for lineage)
